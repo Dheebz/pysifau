@@ -1,0 +1,225 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:complexType name="LearningResourceType">
+    <xs:annotation>
+      <xs:appinfo>
+        <sifChar />
+        <privacyRating>Low</privacyRating>
+      </xs:appinfo>
+      <xs:documentation>
+        This object contains information related to learning resources that may be used in educational settings. These
+        include textbooks, Internet content, educational software, videos and DVDs, supplemental print material, etc.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Name" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Name of learning resource.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Author" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Name of organization or company that created the resource.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Contacts" minOccurs="0" nillable="true" type="ContactsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Contains contact information about resource authors.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Location" minOccurs="0" nillable="true" type="LearningResourceLocationType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Description of location of resource, i.e. location in library or URL, community resource, outside resource supplier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Status" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Describes availability status of resource, e.g. "checked out."</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Description" minOccurs="0" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Description of the resource, e.g., "This textbook is intended for year 4 social studies students and addresses..."</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="YearLevels" minOccurs="0" nillable="true" type="YearLevelsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Year levels the resource is suitable for.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SubjectAreas" minOccurs="0" nillable="true" type="ACStrandAreaListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Subject areas the resource is suitable for.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="MediaTypes" minOccurs="0" nillable="true" type="MediaTypesType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+        Resource media types.
+      </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="UseAgreement" minOccurs="0" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Describes terms of use for resource.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="AgreementDate" minOccurs="0" nillable="true" type="xs:date">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>A date that defines the date of agreement.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Approvals" minOccurs="0" nillable="true" type="ApprovalsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Authorizations to use this resource. For example, this resource may be included as part of the district's standard curriculum model.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Evaluations" minOccurs="0" nillable="true" type="EvaluationsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Evaluations/review of the resource.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Components" type="ComponentsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Lesson or activity-sized portions of a resource.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LearningStandards" minOccurs="0" nillable="true" type="LearningStandardsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>References to LearningStandardItems.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LearningResourcePackageRefId" minOccurs="0" nillable="true" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+        Reference to a LearningResourcePackage, a transport envelope for teaching and learning object files.
+      </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LocalCodeList" minOccurs="0" nillable="true" type="LocalCodeListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_Metadata" minOccurs="0" nillable="true" type="SIF_MetadataType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_ExtendedElements" minOccurs="0" nillable="true" type="SIF_ExtendedElementsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="RefId" use="required" type="RefIdType">
+      <xs:annotation>
+        <xs:appinfo>
+          <sifChar>M</sifChar>
+          <privacyRating>Low</privacyRating>
+        </xs:appinfo>
+        <xs:documentation>GUID assigned to this LearningResource.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:element name="LearningResource" type="LearningResourceType">
+    <xs:key name="LearningResourceKey1">
+      <xs:selector xpath="." />
+      <xs:field xpath="@RefId" />
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="LearningResourceCollectionType">
+    <xs:sequence>
+      <xs:element name="LearningResource" type="LearningResourceType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LearningResources" type="LearningResourceCollectionType" />
+
+</xs:schema>

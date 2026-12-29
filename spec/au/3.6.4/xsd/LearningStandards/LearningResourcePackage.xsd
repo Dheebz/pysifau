@@ -1,0 +1,40 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:complexType name="LearningResourcePackageType">
+    <xs:complexContent>
+      <xs:extension base="AbstractContentElementType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar />
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>A wrapper for any external learning content to be transmitted across a SIF Zone.</xs:documentation>
+        </xs:annotation>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:element name="LearningResourcePackage" type="LearningResourcePackageType">
+    <xs:key name="LearningResourcePackageKey1">
+      <xs:selector xpath="." />
+      <xs:field xpath="@RefId" />
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="LearningResourcePackageCollectionType">
+    <xs:sequence>
+      <xs:element name="LearningResourcePackage" type="LearningResourcePackageType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LearningResourcePackages" type="LearningResourcePackageCollectionType" />
+
+</xs:schema>

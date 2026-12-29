@@ -1,0 +1,119 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:complexType name="AggregateStatisticFactType">
+    <xs:annotation>
+      <xs:appinfo>
+        <sifChar />
+        <privacyRating>Low</privacyRating>
+      </xs:appinfo>
+      <xs:documentation>This object is the actual value of a statistical measurement. It is always associated with one statistic and one or more characteristics.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="AggregateStatisticInfoRefId" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+      Reference to statistic defined by </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Characteristics" type="CharacteristicsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+        Reference to one or more AggregateCharacteristicInfo objects.
+      </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Excluded" minOccurs="0" nillable="true">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Can the fact be excluded?</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="Yes" />
+            <xs:enumeration value="No" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Value" type="xs:decimal">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Value of the fact.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LocalCodeList" minOccurs="0" nillable="true" type="LocalCodeListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_Metadata" minOccurs="0" nillable="true" type="SIF_MetadataType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_ExtendedElements" minOccurs="0" nillable="true" type="SIF_ExtendedElementsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="RefId" use="required" type="RefIdType">
+      <xs:annotation>
+        <xs:appinfo>
+          <sifChar>M</sifChar>
+          <privacyRating>Low</privacyRating>
+        </xs:appinfo>
+        <xs:documentation />
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:element name="AggregateStatisticFact" type="AggregateStatisticFactType">
+    <xs:key name="AggregateStatisticFactKey1">
+      <xs:selector xpath="." />
+      <xs:field xpath="@RefId" />
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="AggregateStatisticFactCollectionType">
+    <xs:sequence>
+      <xs:element name="AggregateStatisticFact" type="AggregateStatisticFactType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AggregateStatisticFacts" type="AggregateStatisticFactCollectionType" />
+
+</xs:schema>

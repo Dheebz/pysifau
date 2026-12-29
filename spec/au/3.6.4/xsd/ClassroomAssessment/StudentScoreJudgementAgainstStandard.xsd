@@ -1,0 +1,282 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:complexType name="StudentScoreJudgementAgainstStandardType">
+    <xs:annotation>
+      <xs:appinfo>
+        <sifChar />
+        <privacyRating>High</privacyRating>
+      </xs:appinfo>
+      <xs:documentation>This object serves to represent a student's score (score in the form of a teacher judgement against written achievement standards), which has been recorded against a curriculum node (the curriculum node belongs to a curriculum structure), which was taught as part of a school-defined class, during a specific reporting period.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="SchoolYear" type="SchoolYearType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The calendar year, where formal judgements are made.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TermInfoRefId" minOccurs="0" nillable="true" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The TermInfo Object, if one is published, in which the judgements are made. Either a TermInfoRefId or a LocalTermCode must be provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LocalTermCode" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Refers to a local time period, the reporting period, (e.g. mid or end) within the calendar year, where formal judgements are made. Either a TermInfoRefId or a LocalTermCode must be provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StudentPersonalRefId" minOccurs="0" nillable="true" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The link to the student associated with this score. Either the StudentPersonalRefId or the StudentStateProvinceId, (in Vic = VSN), or StudentLocalId MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StudentStateProvinceId" minOccurs="0" nillable="true" type="StateProvinceIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The state-assigned identifier for this student. Either the StudentPersonalRefId or the StudentStateProvinceId, (in Vic = VSN), or StudentLocalId MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StudentLocalId" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The Local identifier for this student. Either the StudentPersonalRefId or the StudentStateProvinceId, (in Vic = VSN), or StudentLocalId MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="YearLevel" type="YearLevelType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The year level of the student in context of the judgement (i.e. year level relative to the SchoolYear and LocalTermCode).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TeachingGroupRefId" minOccurs="0" nillable="true" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The registration associated with this score. Either TeachingGroupRefId or ClassLocalId MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ClassLocalId" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>LocalId that identifies the class code of the class associated with the school-defined subject. Either TeachingGroupRefId or ClassLocalId MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StaffPersonalRefId" minOccurs="0" nillable="true" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The Id (GUID) of the StaffPersonal record for the teacher who is primarily associated with the score. Either StaffPersonalRefId or StaffLocalId MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StaffLocalId" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>LocalId of the StaffPersonal record for the teacher who is primarily associated with the score. Either StaffPersonalRefId or StaffLocalId MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LearningStandardList" minOccurs="0" nillable="true" type="LearningStandardListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+      Either a GUID to LearningStandardItem, LocalId or a URL to Curriculum . This can be a content description or a strand. Either a LearningStandardList or CurriculumCode AND CurriculumNodeCode Must be provided.
+    </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="CurriculumCode" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+      The curriculum code, associated with the Teacher Judgement. Either a LearningStandardList or CurriculumCode AND CurriculumNodeCode Must be provided.
+    </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="CurriculumNodeCode" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+      The curriculum node code, associated with the Teacher Judgement. Each curriculum consists of a nested structure of nodes. Either a LearningStandardList or CurriculumCode AND CurriculumNodeCode Must be provided.
+    </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Score" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The score reflecting the teacher judgement against standards. Boundaries determined by the system.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Grade" minOccurs="0" nillable="true" type="GradeType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+      Overall grade that the student has received.
+    </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TeacherJudgement" minOccurs="0" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+        The teacher judgement of the student's performance as captured in this object.
+      </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SpecialCircumstanceLocalCode" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Any Special Circumstance, (or none), that needs to be taken into consideration.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ManagedPathwayLocalCode" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Any Managed Pathway that needs to be recorded.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SchoolInfoRefId" minOccurs="0" nillable="true" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The RefId of the SchoolInfo Object.  It can be used as the link to the school object associated with this score. Either the SchoolInfoRefId OR (SchoolLocalId AND SchoolCommonwealthId, (AGEID)), MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SchoolLocalId" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The link to the school associated with this score. Either the SchoolInfoRefId OR (SchoolLocalId AND SchoolCommonwealthId, (AGEID)), MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SchoolCommonwealthId" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The Australian Government Education ID that can be used as a link to the school associated with this score. Either the SchoolInfoRefId OR (SchoolLocalId AND SchoolCommonwealthId, (AGEID)), MUST BE provided.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LocalCodeList" minOccurs="0" nillable="true" type="LocalCodeListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_Metadata" minOccurs="0" nillable="true" type="SIF_MetadataType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_ExtendedElements" minOccurs="0" nillable="true" type="SIF_ExtendedElementsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="RefId" use="required" type="RefIdType">
+      <xs:annotation>
+        <xs:appinfo>
+          <sifChar>M</sifChar>
+          <privacyRating>Medium</privacyRating>
+        </xs:appinfo>
+        <xs:documentation>The GUID that uniquely identifies an instance of the object.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:element name="StudentScoreJudgementAgainstStandard" type="StudentScoreJudgementAgainstStandardType">
+    <xs:key name="StudentScoreJudgementAgainstStandardKey1">
+      <xs:selector xpath="." />
+      <xs:field xpath="@RefId" />
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="StudentScoreJudgementAgainstStandardCollectionType">
+    <xs:sequence>
+      <xs:element name="StudentScoreJudgementAgainstStandard" type="StudentScoreJudgementAgainstStandardType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StudentScoreJudgementAgainstStandards" type="StudentScoreJudgementAgainstStandardCollectionType" />
+
+</xs:schema>

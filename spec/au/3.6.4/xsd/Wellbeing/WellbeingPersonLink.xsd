@@ -1,0 +1,197 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:complexType name="WellbeingPersonLinkType">
+    <xs:annotation>
+      <xs:appinfo>
+        <sifChar />
+        <privacyRating>High</privacyRating>
+      </xs:appinfo>
+      <xs:documentation>Object intended to list one or more groups of involved parties to a WellbeingEvent and optionally a WellbeingResponse, when the primary involvement in that event is not restricted to a single student. Groups are identified through the GroupId element, whose value is repeated for a WellbeingPersonLink instance for each member of that group. Participants are not restricted to being students, and can be staff, student contacts, or other third parties.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="LocalId" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The Local Id of this this WellbeingPersonLink.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="WellbeingEventRefId" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The ID (GUID) assigned to identify this Event that this object links to.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="WellbeingResponseRefId" minOccurs="0" nillable="true" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The ID (GUID) assigned to identify a Response that this object maybe linked to.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="GroupId" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>An identifier of the group involved.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="PersonRefId" minOccurs="0" nillable="true">
+        <xs:complexType>
+          <xs:annotation>
+            <xs:appinfo>
+              <sifChar>O</sifChar>
+              <privacyRating>Low</privacyRating>
+            </xs:appinfo>
+            <xs:documentation>The RefId of the Person involved in the event, can be supplied if the Person is already a staff, student or student contact. </xs:documentation>
+          </xs:annotation>
+          <xs:simpleContent>
+            <xs:extension base="IdRefType">
+              <xs:attribute name="SIF_RefObject" use="required">
+                <xs:annotation>
+                  <xs:appinfo>
+                    <sifChar>M</sifChar>
+                    <privacyRating>Low</privacyRating>
+                  </xs:appinfo>
+                  <xs:documentation>
+        The type of SIF object that the PersonRefId attribute identifies.
+      </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                  <xs:restriction base="xs:token">
+                    <xs:enumeration value="StudentPersonal" />
+                    <xs:enumeration value="StaffPersonal" />
+                    <xs:enumeration value="StudentContactPersonal" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ShortName" minOccurs="0" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Low</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Optional free text name for a person, usually only used where the person does not have a personal record with a RefId e.g Is not represented in a StudentPersonal, StaffPersonal or StudentContactPersonal object.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="HowInvolved" minOccurs="0" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Optional free text detailing involvement.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="OtherPersonId" minOccurs="0" nillable="true" type="LocalIdType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>If this Link is to a person who does not have a Personal Object, this is a LocalId or another identifier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="OtherPersonContactDetails" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>If this Link is to a person who does not have a Personal Object, this is a more details about that person.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="PersonRole" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>C</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>If this Link is to a person who does not have a Personal Object, this is a more details about that person.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FollowUpActionList" minOccurs="0" nillable="true" type="FollowUpActionListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>List of Actions where an action resulted and is known.  This action list is added here in case follow up actions are specific to a member of the group.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LocalCodeList" minOccurs="0" nillable="true" type="LocalCodeListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_Metadata" minOccurs="0" nillable="true" type="SIF_MetadataType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_ExtendedElements" minOccurs="0" nillable="true" type="SIF_ExtendedElementsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="RefId" use="required" type="RefIdType">
+      <xs:annotation>
+        <xs:appinfo>
+          <sifChar>M</sifChar>
+          <privacyRating>Low</privacyRating>
+        </xs:appinfo>
+        <xs:documentation>The ID (GUID) assigned to uniquely identify this WellbeingPersonLink.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:element name="WellbeingPersonLink" type="WellbeingPersonLinkType">
+    <xs:key name="WellbeingPersonLinkKey1">
+      <xs:selector xpath="." />
+      <xs:field xpath="@RefId" />
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="WellbeingPersonLinkCollectionType">
+    <xs:sequence>
+      <xs:element name="WellbeingPersonLink" type="WellbeingPersonLinkType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WellbeingPersonLinks" type="WellbeingPersonLinkCollectionType" />
+
+</xs:schema>

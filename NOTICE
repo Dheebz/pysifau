@@ -1,0 +1,12 @@
+pysifau
+Python data objects for the SIF Implementation Specification (Australia).
+Copyright 2026 Dheebz. Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This product includes schemas, JSON Schemas and examples from the SIF
+Implementation Specification (Australia) 3.6.4, and code generated from them.
+Copyright Access 4 Learning Community (https://www.a4l.org).
+Licensed under the Apache License, Version 2.0. The licence text is in
+spec/au/3.6.4/LICENSE and is included with this package.
+Source: https://files.a4l.org/Implementation/AU/3.6.4/
+
+Files under src/pysifau/models and src/pysifau/codes are generated from those schemas.

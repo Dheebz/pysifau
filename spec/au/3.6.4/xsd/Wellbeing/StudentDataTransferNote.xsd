@@ -1,0 +1,378 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:complexType name="StudentDataTransferNoteType">
+    <xs:annotation>
+      <xs:appinfo>
+        <sifChar />
+        <privacyRating>High</privacyRating>
+      </xs:appinfo>
+      <xs:documentation>Object for Student Data Transfer Note, to communicate student movements between schools via a national Student Data Transfer Exchange.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="RequestID" minOccurs="0" nillable="true" type="xs:token">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>System-generated identifier for request.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Name" type="NameOfRecordType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The name of the person. Note: Type attribute value of LGL must be used here.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Gender" minOccurs="0" nillable="true" type="AUCodeSetsSexCodeType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The distinction "male"/"female"/"intersex"/"self-described", as reported by the person.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="BirthDate" type="BirthDateType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The person's date of birth.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="PlaceOfBirth" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The person's place of birth -- such as village, town, city, etc.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StateOfBirth" minOccurs="0" nillable="true" type="StateProvinceType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The person's state of birth.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="CountryOfBirth" type="CountryType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The person's country of birth.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="AustralianCitizenship" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Whether the person has Australian Citizenship.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ArrivalSchool" minOccurs="0" nillable="true" type="ArrivalSchoolType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The school that the student is arriving to. Mandatory in an initial request from the arrival school.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="DepartureSchool" minOccurs="0" nillable="true" type="DepartureSchoolType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The school that the student has departed from.  Mandatory in an initial request from the arrival school.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="PreviousSchoolList" minOccurs="0" nillable="true" type="PreviousSchoolListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Previous schools that the student has attended.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="NAPLANScoreList" minOccurs="0" nillable="true" type="NAPLANScoreWithYearsListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Scores student has attained in most recent NAPLAN assessment, with test levels and years tests were administered.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="NCCDList" minOccurs="0" nillable="true" type="NCCDListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>List of applicable disability categories for the student from the Nationally Consistent Collection of Data.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FollowupRequest" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Follow-up discussion with departure school is requested. Does not specify reason for request.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ChildSubjectToOrders" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Legal orders or arrangements that give child protection departments some responsibility for a child's welfare
+			or more specifically, a child aged 0-17 on a care and protection order or other formal arrangement, or children
+			aged 18 or under who were discharged from those care and protection orders/arrangements. Follow-up discussion with departure school is requested.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Attendance" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Student has attendance under the 80% absences threshold tracked by existing Commonwealth reporting. Follow-up discussion with departure school is requested.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Healthcare" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Student has healthcare needs. Follow-up discussion with departure school is requested.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="InterestTalents" minOccurs="0" nillable="true" type="xs:normalizedString">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Areas of interest or talent for the student.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="DisciplinaryAbsences" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Student has had disciplinary absences, whether in or out of school,
+			in the last 12 months.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="IndividualBehaviourManagementPlan" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Student has an individual behaviour management plan.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SupportNeeds" minOccurs="0" nillable="true" type="STDNSupportNeedsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Flags for student support needs.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="NationalUniqueStudentIdentifier" minOccurs="0" nillable="true" type="xs:token">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The Commonwealth-assigned National Unique Student Identifier (USI) for this student.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="YearLevel" type="YearLevelType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Year or academic level of student at departure date.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="IndigenousStatus" minOccurs="0" nillable="true" type="AUCodeSetsIndigenousStatusType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Whether or not the person identifies themselves as being of Aboriginal and/or Torres Strait Islander descent.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LBOTE" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Language Background Other Than English.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="VisaStatus" minOccurs="0" nillable="true" type="VisaSubClassType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Visa status of student.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="OtherNames" minOccurs="0" nillable="true" type="OtherNamesType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Other or previous names of student.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="EducationalAssessmentList" minOccurs="0" nillable="true" type="EducationalAssessmentListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>List of relevant educational assesssments the student has undertaken, other than NAPLAN.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StudentGradeList" minOccurs="0" nillable="true" type="STDNGradeListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>List of grades most recently received by student.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LatestReportAvailable" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Is the latest student report for the student available to be sent.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="AdditionalNotes" minOccurs="0" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Any additional notes added to request.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Consent" minOccurs="0" nillable="true" type="xs:boolean">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Confirmation that appropriate consent has been obtained by the student's
+			parent or guardian to request or share information about the student;
+			for the departure school, also consent to respond to further contact from
+			the receiving school, and provide information within the constraints of
+			relevant legislation and regulations.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="STDNAttachmentList" minOccurs="0" nillable="true" type="STDNAttachmentListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Description of file attachments.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LocalCodeList" minOccurs="0" nillable="true" type="LocalCodeListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_Metadata" minOccurs="0" nillable="true" type="SIF_MetadataType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_ExtendedElements" minOccurs="0" nillable="true" type="SIF_ExtendedElementsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="RefId" use="required" type="RefIdType">
+      <xs:annotation>
+        <xs:appinfo>
+          <sifChar>M</sifChar>
+          <privacyRating>High</privacyRating>
+        </xs:appinfo>
+        <xs:documentation>GUID for this object. The application that owns this object is responsible for generating this unique Id.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:element name="StudentDataTransferNote" type="StudentDataTransferNoteType">
+    <xs:key name="StudentDataTransferNoteKey1">
+      <xs:selector xpath="." />
+      <xs:field xpath="@RefId" />
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="StudentDataTransferNoteCollectionType">
+    <xs:sequence>
+      <xs:element name="StudentDataTransferNote" type="StudentDataTransferNoteType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StudentDataTransferNotes" type="StudentDataTransferNoteCollectionType" />
+
+</xs:schema>

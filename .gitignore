@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tool caches
+.cache/
+.pytest_cache/
+.ruff_cache/
+.ty_cache/
+.mypy_cache/
+.uv-cache/
+
+# Coverage reports and data
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Mutation testing (mutmut)
+mutants/
+.mutmut-cache
+.mutmut-cache-*
+
+# Ignore Markdown unless explicitly included
+*.md
+*.markdown
+!/README.md
+!/CHANGELOG.md
+!docs/PROBLEMS.md
+!docs/DEVIATIONS.md

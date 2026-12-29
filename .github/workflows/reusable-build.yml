@@ -1,0 +1,46 @@
+name: Build
+
+# Builds the packages once. Everything after this uses the same files.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag that has to match, if any
+        type: string
+        default: ""
+    outputs:
+      version:
+        description: Version that was built
+        value: ${{ jobs.build.outputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-python
+      - run: uv build --out-dir dist
+      - run: uvx twine@7.0.0 check --strict dist/*.whl dist/*.tar.gz
+      - run: uv run python -m tools.ci.versions --tag "$TAG" --dist dist
+        env:
+          TAG: ${{ inputs.tag }}
+      - id: version
+        run: echo "version=$(uv version --short)" >> "$GITHUB_OUTPUT"
+      - run: sha256sum -- *.whl *.tar.gz | tee SHA256SUMS
+        working-directory: dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          if-no-files-found: error

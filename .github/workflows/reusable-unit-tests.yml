@@ -1,0 +1,37 @@
+name: Unit tests
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        description: Runners, as a JSON list
+        type: string
+        default: '["ubuntu-latest"]'
+      python-versions:
+        description: Python versions, as a JSON list
+        type: string
+        default: '["3.11", "3.13"]'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }}, Python ${{ matrix.python-version }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: ${{ fromJSON(inputs.os) }}
+        python-version: ${{ fromJSON(inputs.python-versions) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-python
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Generated code is up to date
+        run: uv run python -m tools.generate --check
+      - run: uv run pytest --cov

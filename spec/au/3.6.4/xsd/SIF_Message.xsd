@@ -1,0 +1,95 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:include schemaLocation="CommonTypes.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/SchoolInfo.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/LEAInfo.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/StaffAssignment.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/StaffPersonal.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/StudentPersonal.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/StudentSchoolEnrollment.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/StudentContactPersonal.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/StudentContactRelationship.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/PersonPicture.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/Identity.xsd" />
+  <xs:include schemaLocation="SIFAUStudentBaselineProfileSBPAndSupportingObjects/PersonPrivacyObligationDocument.xsd" />
+  <xs:include schemaLocation="Activity/Activity.xsd" />
+  <xs:include schemaLocation="Activity/StudentActivityInfo.xsd" />
+  <xs:include schemaLocation="Activity/StudentActivityParticipation.xsd" />
+  <xs:include schemaLocation="Activity/SchoolPrograms.xsd" />
+  <xs:include schemaLocation="Activity/StudentParticipation.xsd" />
+  <xs:include schemaLocation="AggregatedStatistics/AggregateStatisticInfo.xsd" />
+  <xs:include schemaLocation="AggregatedStatistics/AggregateCharacteristicInfo.xsd" />
+  <xs:include schemaLocation="AggregatedStatistics/AggregateStatisticFact.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/RoomInfo.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/TimeTableSubject.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/TimeTable.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/TeachingGroup.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/TimeTableCell.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/SchoolCourseInfo.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/SectionInfo.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/StudentSectionEnrollment.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/ScheduledActivity.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/ResourceBooking.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/EquipmentInfo.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/TimeTableContainer.xsd" />
+  <xs:include schemaLocation="TimetablingAndResourceScheduling/LibraryPatronStatus.xsd" />
+  <xs:include schemaLocation="Finance/Invoice.xsd" />
+  <xs:include schemaLocation="Finance/FinancialAccount.xsd" />
+  <xs:include schemaLocation="Finance/ChargedLocationInfo.xsd" />
+  <xs:include schemaLocation="Finance/PaymentReceipt.xsd" />
+  <xs:include schemaLocation="Finance/PurchaseOrder.xsd" />
+  <xs:include schemaLocation="Finance/VendorInfo.xsd" />
+  <xs:include schemaLocation="Finance/Journal.xsd" />
+  <xs:include schemaLocation="Finance/Debtor.xsd" />
+  <xs:include schemaLocation="Attendance/StudentAttendanceTimeList.xsd" />
+  <xs:include schemaLocation="Attendance/StudentAttendanceSummary.xsd" />
+  <xs:include schemaLocation="Attendance/StudentDailyAttendance.xsd" />
+  <xs:include schemaLocation="Attendance/StudentPeriodAttendance.xsd" />
+  <xs:include schemaLocation="Attendance/SessionInfo.xsd" />
+  <xs:include schemaLocation="Attendance/CalendarDate.xsd" />
+  <xs:include schemaLocation="Attendance/CalendarSummary.xsd" />
+  <xs:include schemaLocation="ClassroomAssessment/GradingAssignment.xsd" />
+  <xs:include schemaLocation="ClassroomAssessment/GradingAssignmentScore.xsd" />
+  <xs:include schemaLocation="ClassroomAssessment/MarkValueInfo.xsd" />
+  <xs:include schemaLocation="ClassroomAssessment/StudentGrade.xsd" />
+  <xs:include schemaLocation="ClassroomAssessment/TermInfo.xsd" />
+  <xs:include schemaLocation="ClassroomAssessment/StudentScoreJudgementAgainstStandard.xsd" />
+  <xs:include schemaLocation="LearningStandards/LearningStandardDocument.xsd" />
+  <xs:include schemaLocation="LearningStandards/LearningStandardItem.xsd" />
+  <xs:include schemaLocation="LearningStandards/LearningResource.xsd" />
+  <xs:include schemaLocation="LearningStandards/LearningResourcePackage.xsd" />
+  <xs:include schemaLocation="NAPLAN/NAPEventStudentLink.xsd" />
+  <xs:include schemaLocation="NAPLAN/NAPTest.xsd" />
+  <xs:include schemaLocation="NAPLAN/NAPTestlet.xsd" />
+  <xs:include schemaLocation="NAPLAN/NAPTestScoreSummary.xsd" />
+  <xs:include schemaLocation="NAPLAN/NAPTestItem.xsd" />
+  <xs:include schemaLocation="NAPLAN/NAPStudentResponseSet.xsd" />
+  <xs:include schemaLocation="NAPLAN/NAPCodeFrame.xsd" />
+  <xs:include schemaLocation="Wellbeing/WellbeingResponse.xsd" />
+  <xs:include schemaLocation="Wellbeing/WellbeingAlert.xsd" />
+  <xs:include schemaLocation="Wellbeing/WellbeingAppeal.xsd" />
+  <xs:include schemaLocation="Wellbeing/WellbeingEvent.xsd" />
+  <xs:include schemaLocation="Wellbeing/PersonalisedPlan.xsd" />
+  <xs:include schemaLocation="Wellbeing/WellbeingCharacteristic.xsd" />
+  <xs:include schemaLocation="Wellbeing/WellbeingPersonLink.xsd" />
+  <xs:include schemaLocation="Wellbeing/StudentDataTransferNote.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/FinancialQuestionnaireCollection.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/CollectionStatus.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/AddressCollection.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/StudentAttendanceCollection.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/CensusCollection.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/CollectionRound.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/CollectionAcquittal.xsd" />
+  <xs:include schemaLocation="AustralianGovernmentCollections/CollectionDeclaration.xsd" />
+  <xs:include schemaLocation="ExternalCodeSets/ISO.xsd" />
+  <xs:include schemaLocation="CodeSets/AUCodeSets.xsd" />
+</xs:schema>

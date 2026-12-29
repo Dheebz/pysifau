@@ -1,0 +1,190 @@
+<!--
+		SIF Implementation Specification (Australia) 3.6.4
+
+
+		(December 2, 2025)
+		
+		Infrastructure Version: v3
+		
+		These schema files are licensed under the Apache 2.0 License. See https://home.a4l.org/legal/ 
+	-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sifassociation.org/datamodel/au/3.6" targetNamespace="http://www.sifassociation.org/datamodel/au/3.6" elementFormDefault="qualified" version="3.6.4">
+  <xs:complexType name="PersonPrivacyObligationDocumentType">
+    <xs:annotation>
+      <xs:appinfo>
+        <sifChar />
+        <privacyRating>Extreme</privacyRating>
+      </xs:appinfo>
+      <xs:documentation>This object contains information about the person's data and privacy obligations as well as permissions and consent associated with it.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="ParentRefId" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The GUID of the personal object to which this privacy obligation object is linked</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ParentObjectTypeName">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The name of the object reference. </xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="StudentPersonal" />
+            <xs:enumeration value="StaffPersonal" />
+            <xs:enumeration value="StudentContactPersonal" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="SchoolYear" type="SchoolYearType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>
+        School year for which this information is applicable, expressed as the four-digit year in which the school year
+        ends (e.g. 2020).
+      </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StartDate" minOccurs="0" nillable="true" type="xs:date">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>Start Date applicabile if not applicable for the whole School Year.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="EndDate" minOccurs="0" nillable="true" type="xs:date">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>End Date applicabile if not applicable for the whole School Year.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SettingLocationList" minOccurs="0" nillable="true" type="SettingLocationListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>List of locations where this privacy list applies.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ContactForRequestsRefId" type="IdRefType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Medium</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The GUID of the personal object for the person who needs to be contacted for data sharing requests.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ContactForRequestsObjectTypeName">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>High</privacyRating>
+          </xs:appinfo>
+          <xs:documentation>The name of the object reference.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="StudentPersonal" />
+            <xs:enumeration value="StaffPersonal" />
+            <xs:enumeration value="StudentContactPersonal" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="ConsentToSharingOfData" type="ConsentToSharingOfDataContainerType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Extreme</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="PermissionToParticipateList" type="PermissionToParticipateListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>M</sifChar>
+            <privacyRating>Extreme</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ApplicableLawList" minOccurs="0" nillable="true" type="ApplicableLawListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Extreme</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LocalCodeList" minOccurs="0" nillable="true" type="LocalCodeListType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Extreme</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_Metadata" minOccurs="0" nillable="true" type="SIF_MetadataType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Extreme</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SIF_ExtendedElements" minOccurs="0" nillable="true" type="SIF_ExtendedElementsType">
+        <xs:annotation>
+          <xs:appinfo>
+            <sifChar>O</sifChar>
+            <privacyRating>Extreme</privacyRating>
+          </xs:appinfo>
+          <xs:documentation />
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="RefId" use="required" type="RefIdType">
+      <xs:annotation>
+        <xs:appinfo>
+          <sifChar>M</sifChar>
+          <privacyRating>Extreme</privacyRating>
+        </xs:appinfo>
+        <xs:documentation>The ID (GUID) that uniquely identifies this object.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:element name="PersonPrivacyObligationDocument" type="PersonPrivacyObligationDocumentType">
+    <xs:key name="PersonPrivacyObligationDocumentKey1">
+      <xs:selector xpath="." />
+      <xs:field xpath="@RefId" />
+    </xs:key>
+  </xs:element>
+
+  <xs:complexType name="PersonPrivacyObligationDocumentCollectionType">
+    <xs:sequence>
+      <xs:element name="PersonPrivacyObligationDocument" type="PersonPrivacyObligationDocumentType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PersonPrivacyObligationDocuments" type="PersonPrivacyObligationDocumentCollectionType" />
+
+</xs:schema>
